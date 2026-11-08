@@ -1,0 +1,44 @@
+---
+layout: page
+title: Press
+permalink: /press
+description: "Footage, screenshots and logos of Muddy Terrain Games titles for press, YouTubers and streamers."
+---
+<style>
+  .press-meta { line-height: 1.9; }
+  .press-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+  .press-shots a, .press-shots img { display: block; }
+  .press-shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin: 0; }
+  .press-terms { border-left: 4px solid #2ea355; padding: 2px 0 2px 16px; margin: 22px 0; }
+  .press-terms h3 { margin-top: 0; }
+  @media (max-width: 520px) { .press-shots { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<p>Footage, screenshots and logos of our games for press, YouTubers and streamers.</p>
+
+<p class="press-meta">
+  <strong>Contact:</strong> <a href="mailto:mail@muddyterrain.com">mail@muddyterrain.com</a><br>
+  <strong>Tag us:</strong>
+  Instagram <a href="https://www.instagram.com/muddyterrain/" target="_blank" rel="noopener">@muddyterrain</a> ·
+  YouTube <a href="https://www.youtube.com/@MuddyTerrain" target="_blank" rel="noopener">@MuddyTerrain</a> ·
+  X <a href="https://x.com/MuddyTerrain" target="_blank" rel="noopener">@MuddyTerrain</a>
+</p>
+
+<h2 id="nande-kano-bengaluru">Nande Kano Bengaluru</h2>
+
+<p>An open-world story game set on the real streets of Bengaluru, India. In development for PC (Epic Games Store). <a href="{{ '/bengaluru' | relative_url }}">Game page</a></p>
+
+<div class="press-shots">
+  {% for s in site.data.press.nkb_shots %}
+  <a href="{{ s | prepend: '/assets/img/bengaluru/' | relative_url }}" target="_blank"><img src="{{ s | prepend: '/assets/img/bengaluru/' | relative_url }}" alt="Nande Kano Bengaluru screenshot" loading="lazy"></a>
+  {% endfor %}
+</div>
+
+<p><a href="{{ '/t/nkb-press-media' | relative_url }}" class="cta-button primary track-click" data-event-name="btn_clk_press_media" data-event-location="press_nkb" target="_blank">HD footage, screenshots and logos</a></p>
+<p>Opens a Google Drive folder. Download single files or the whole folder.</p>
+
+<div class="press-terms">
+  <h3>Stream it. Record it. Monetize it.</h3>
+  <p>You're free to stream, record and monetize videos of Nande Kano Bengaluru on YouTube, Twitch, Instagram or anywhere else. No need to ask first. Tag us or link <a href="{{ '/bengaluru' | relative_url }}">muddyterrain.com/bengaluru</a> so we can find your video.</p>
+  <p>The in-game radio plays music that players add themselves. If you play copyrighted songs, your video may get music claims.</p>
+</div>

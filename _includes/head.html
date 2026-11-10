@@ -13,7 +13,13 @@
   <!-- Lets Google show large image previews (thumbnails, Discover) for our pages -->
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="{{ page.theme_color | default: '#eaf6ff' }}">
+  {% if page.favicon %}
+  <!-- a page with its own icon (the game page uses the NKB mark) -->
+  <link rel="icon" href="{{ page.favicon | relative_url }}" type="image/png" sizes="32x32">
+  {% if page.touch_icon %}<link rel="apple-touch-icon" href="{{ page.touch_icon | relative_url }}">{% endif %}
+  {% else %}
   <link rel="icon" href="{{ '/assets/img/favicon.ico' | relative_url }}" type="image/x-icon">
+  {% endif %}
   <link rel="stylesheet" href="{{ site.github.url }}/assets/css/main.css">
   <link rel="stylesheet" href="{{ site.github.url }}/assets/css/syntax.css">
   <!-- Use Atom -->

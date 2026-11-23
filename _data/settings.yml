@@ -83,6 +83,8 @@ example_projects_china:
 
 # GenAI Llama Example Project Downloads
 example_projects_llama:
+  - version: "5.8"
+    bp_link: "https://drive.google.com/file/d/1t0Xe1Cds1mzwrikwXw1uIXaqBjCunWoL/view?usp=drive_link"
   - version: "5.7"
     bp_link: "https://drive.google.com/file/d/18nMwVU_6-FZon6VJUtrRUkbDmG7jVNjs/view?usp=drive_link"
   - version: "5.6"

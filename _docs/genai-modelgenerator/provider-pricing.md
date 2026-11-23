@@ -15,13 +15,13 @@ Pricing for each supported provider at a glance. All prices are in USD and were 
 
 | Provider | Underlying Model | Free Tier | Approx. Cost / Model | Best For |
 |---|---|---|---|---|
-| **Meshy AI** | Meshy-6 | 100 credits/mo (~5 models) | ~$0.30–$0.60 | All-in-one 3D pipeline + rigging |
+| **Meshy AI** | Meshy-6 | None for API (paid plan required) | ~$0.30–$0.60 | All-in-one 3D pipeline + rigging |
 | **Tripo AI** | Tripo v3.1 | 300 credits/mo (~24 models) | ~$0.07–$0.17 | Best free tier, creature rigging |
-| **Fal.ai - Hunyuan3D** | Tencent Hunyuan3D v3.1/v2.1 | Small signup credit | $0.16–$0.48 | Highest quality open-source |
-| **Fal.ai - TripoSR** | TripoSR (MIT) | Small signup credit | $0.07 | Cheapest, instant results |
+| **Fal.ai - Hunyuan3D** | Tencent Hunyuan3D v3.1 Pro | Small signup credit | ~$0.48 | Highest quality open-source |
+| **Fal.ai - Hunyuan3D Fast Mesh** | Tencent Hunyuan3D v3.1 Pro (geometry-only) | Small signup credit | — | Untextured mesh for blocking out shapes |
 | **Fal.ai - Rodin** | Hyper3D Rodin Gen-2 | Small signup credit | $0.40 | High quality, PBR, no subscription |
 | **Fal.ai - Trellis 2** | Microsoft Trellis 2 | Small signup credit | $0.25–$0.35 | PBR materials included |
-| **Google** | Gemini 3.1 Flash | Rate-limited | ~$0.04/image | PBR textures, reference images |
+| **Google** | Nano Banana 2.1 | Rate-limited | ~$0.04/image | PBR textures, reference images |
 
 ---
 
@@ -29,7 +29,7 @@ Pricing for each supported provider at a glance. All prices are in USD and were 
 
 **Website:** [meshy.ai](https://www.meshy.ai/pricing) &#124; **API Docs:** [docs.meshy.ai](https://docs.meshy.ai)
 
-**Underlying model:** Meshy-6 (proprietary). Meshy-5 and Meshy-4 also available for older workflows.
+**Underlying model:** Meshy-6 (proprietary, plugin default). Meshy-7.1 (Meshy's newest) and Meshy-6-lite can also be selected.
 
 ### Subscription Plans
 
@@ -63,7 +63,7 @@ Pricing for each supported provider at a glance. All prices are in USD and were 
 
 - Credits do **not** roll over month-to-month.
 - Free tier: 1 queued task, 10 downloads/month.
-- **API access requires Pro or higher.**
+- **API access requires a paid Meshy plan** — the free plan can no longer create API tasks.
 - The plugin auto-chains Text-to-3D preview → refine — you pay for both steps automatically.
 
 ---
@@ -72,7 +72,7 @@ Pricing for each supported provider at a glance. All prices are in USD and were 
 
 **Website:** [tripo3d.ai](https://www.tripo3d.ai/pricing) &#124; **API Docs:** [platform.tripo3d.ai](https://platform.tripo3d.ai)
 
-**Underlying model:** Tripo v3.1 (proprietary). This is a different, newer model from the open-source TripoSR on Fal.ai.
+**Underlying model:** Tripo v3.1 (proprietary).
 
 ### Subscription Plans
 
@@ -103,7 +103,7 @@ Pricing for each supported provider at a glance. All prices are in USD and were 
 
 ---
 
-## Fal.ai (Hunyuan3D, TripoSR, Rodin Gen-2, Trellis 2)
+## Fal.ai (Hunyuan3D, Rodin, Trellis 2)
 
 **Website:** [fal.ai](https://fal.ai/pricing) &#124; **Docs:** [docs.fal.ai](https://docs.fal.ai)
 
@@ -113,21 +113,22 @@ Fal.ai is an inference platform — **one API key** gives you access to four dif
 
 | Model in Plugin | Underlying AI Model | Cost per Generation | Speed | Quality |
 |---|---|---|---|---|
-| **Fal.ai - TripoSR** | TripoSR (MIT, open-source) | **$0.07** | ~0.5s | Basic — great for prototyping |
-| **Fal.ai - Hunyuan3D** (Image-to-3D) | Tencent Hunyuan3D v2.1 (open-source) | **$0.16** (mesh) / **$0.48** (textured) | ~30s | Good |
-| **Fal.ai - Hunyuan3D** (Text-to-3D) | Tencent Hunyuan3D v3.1 Pro (open-source) | **$0.48** | ~45s | High — best open-source text-to-3D |
+| **Fal.ai - Hunyuan3D Fast Mesh** | Tencent Hunyuan3D v3.1 Pro (geometry-only) | — | — | Untextured mesh, Image-to-3D only — good for blocking out shapes |
+| **Fal.ai - Hunyuan3D** (Text-to-3D & Image-to-3D) | Tencent Hunyuan3D v3.1 Pro (open-source) | **$0.48** (Text-to-3D) | ~45s | High — best open-source text-to-3D |
 | **Fal.ai - Trellis 2** | Microsoft Trellis 2 (open-source) | **$0.25** (512p) / **$0.30** (1024p) / **$0.35** (1536p) | ~15s | Good — full PBR materials included |
 | **Fal.ai - Rodin** | Hyper3D Rodin Gen-2 (proprietary) | **$0.40** | ~60s | High — PBR materials, high quality |
 
 ### Model Details
 
-**TripoSR** — MIT-licensed single-image 3D reconstruction. Extremely fast (<1 second), basic geometry without PBR textures. Great for rapid iteration and previewing concepts.
+**Hunyuan3D Fast Mesh** — Tencent Hunyuan3D v3.1 Pro Image-to-3D in geometry-only mode: an untextured GLB mesh from one image, good for blocking out shapes. It replaces TripoSR, which fal.ai has removed (the plugin's `TripoSR` enum value now runs Fast Mesh for Blueprint compatibility).
 
-**Hunyuan3D** — Tencent's open-source 3D generation family. v2.1 handles Image-to-3D, v3.1 Pro handles Text-to-3D with higher quality. Tunable via inference steps, guidance scale, and face count (40K–1.5M).
+**Hunyuan3D** — Tencent's open-source 3D generation family. fal.ai retired the v2.1 image-to-3D endpoint, so both Text-to-3D and Image-to-3D now run on v3.1 Pro. The **Textured Mesh** option picks a textured PBR mesh or a white geometry-only mesh.
 
 **Trellis 2** — Microsoft's open-source Image-to-3D model. Produces meshes with full PBR material sets (base color, normal, roughness, metallic). Configurable texture resolution (1024/2048/4096) and mesh vertex count.
 
 **Rodin Gen-2** — Hyper3D's second-generation proprietary model. Produces high-quality models with PBR materials. The plugin sends with `quality: "high"` by default. Accessing Rodin through Fal.ai avoids the $120/mo Business subscription required for Rodin's direct API.
+
+**Rodin Gen-2.5** — Hyper3D's newer Rodin model, also available through Fal.ai from Blueprint/C++ (`EGenFalModel::Rodin25`). The editor's **Fal.ai - Rodin** option uses Gen-2. Check fal.ai for current Gen-2.5 pricing.
 
 ### Free Tier
 
@@ -147,7 +148,7 @@ Fal.ai is an inference platform — **one API key** gives you access to four dif
 
 **Website:** [ai.google.dev](https://ai.google.dev) &#124; **Pricing:** [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)
 
-**Underlying model:** Gemini 3.1 Flash (image generation mode).
+**Underlying model:** Nano Banana 2.1 (`gemini-nano-banana-2.1`). The previous default, `gemini-3.1-flash-image-preview`, was shut down by Google, which broke texture generation in v1.0.x; v1.1.0 switches to Nano Banana 2.1.
 
 The plugin uses Google Gemini for two modes:
 - **Texture Generation** — generates seamless PBR texture maps (base color, normal, roughness, metallic)
@@ -174,8 +175,6 @@ The plugin uses Google Gemini for two modes:
 ### Cheapest for Prototyping
 
 1. **Tripo AI Free** — 300 credits/month, most generous free tier
-2. **Fal.ai + TripoSR** — $0.07/gen, instant results, no subscription
-3. **Meshy AI Free** — 100 credits/month
 
 ### Best Quality-to-Price for Production
 
@@ -187,7 +186,7 @@ The plugin uses Google Gemini for two modes:
 
 1. **Meshy AI** (Meshy-6) on Pro/Studio plan — Latest proprietary model, auto-refine texturing
 2. **Fal.ai + Rodin Gen-2** — $0.40/gen, high-quality PBR output
-3. **Fal.ai + Hunyuan3D v3.1 Pro** — $0.48/gen with tunable inference steps
+3. **Fal.ai + Hunyuan3D v3.1 Pro** — $0.48/gen, textured PBR or geometry-only output
 
 ### Best for Rigging & Animation
 
@@ -201,7 +200,7 @@ The plugin uses Google Gemini for two modes:
 
 ### Simplest Integration (Single API Key)
 
-**Fal.ai** — One key gives access to Hunyuan3D, TripoSR, Rodin Gen-2, and Trellis 2. Best for offering multiple AI backends without managing separate API accounts.
+**Fal.ai** — One key gives access to Hunyuan3D, Rodin (Gen-2 and Gen-2.5), and Trellis 2. Best for offering multiple AI backends without managing separate API accounts.
 
 ---
 
@@ -211,9 +210,9 @@ The plugin uses Google Gemini for two modes:
 |---|---|---|---|
 | Meshy-6 | Meshy API only | No | No |
 | Rodin Gen-2 | Hyper3D ($120/mo min) | Yes ($0.40/gen) | No |
+| Rodin Gen-2.5 | Hyper3D | Yes | No |
 | Tripo v3.1 | Tripo API only | No | No |
-| TripoSR | Self-host | Yes ($0.07/gen) | Yes (MIT) |
-| Hunyuan3D v2.1/v3.1 | Self-host | Yes ($0.16–$0.48/gen) | Yes (Tencent) |
+| Hunyuan3D v3.1 Pro | Tencent | Yes (~$0.48/gen text-to-3D) | — |
 | Trellis 2 | Self-host | Yes ($0.25–$0.35/gen) | Yes (Microsoft) |
 | Gemini Image Gen | Google API | NanoBanana on fal.ai | No |
 

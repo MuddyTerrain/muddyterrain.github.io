@@ -44,7 +44,7 @@ PublicDependencyModuleNames.AddRange(new string[] { "GenAIModelGen" });
 1.  Optionally adjust the **Poll Interval** (default: 6 seconds) — this controls how frequently the plugin checks for generation task completion.
 2.  Enable **Extended Logging** if you want to see full request/response JSON in the output log (large fields like base64 images are automatically truncated).
 
-> **Compatibility:** Supports **Unreal Engine 5.1 through 5.7** on Windows, macOS, and Linux.
+> **Compatibility:** Supports **Unreal Engine 5.1 through 5.8** on Windows, macOS, and Linux.
 
 ---
 
@@ -63,7 +63,7 @@ The plugin includes a full Slate editor widget for generating models without wri
 
 ### Widget Layout
 
-1. **Provider & Mode** — Select your AI provider and generation mode. Modes update dynamically per provider (e.g., TripoSR only shows Image-to-3D, Meshy shows all five modes including Auto-Rig and Remesh).
+1. **Provider & Mode** — Select your AI provider and generation mode. Modes update dynamically per provider (e.g., Fal.ai - Hunyuan3D Fast Mesh only shows Image to 3D (untextured), Meshy shows all five modes including Auto-Rig and Remesh).
 
 2. **Input** — Prompt text field and/or reference image picker. The hint text changes based on the selected mode.
 
@@ -75,7 +75,7 @@ The plugin includes a full Slate editor widget for generating models without wri
    - **Meshy AI (Remesh):** Target polycount, topology (triangle/quad), auto-size toggle, resize height
    - **Tripo AI (Auto-Rig):** Rig type (biped, quadruped, hexapod, octopod, avian, serpentine, aquatic), animation preset (idle, walk, run, jump, slash, shoot, dive, climb, hurt, fall, turn)
    - **Tripo AI (Smart LowPoly):** Face limit (1,000–20,000), quad faces toggle, bake textures toggle
-   - **Fal.ai - Hunyuan3D:** Inference steps (1–100), guidance scale (1–20), face count (40K–1.5M), geometry-only mode, enable PBR
+   - **Fal.ai - Hunyuan3D:** Textured mesh toggle (on: textured PBR mesh, off: white geometry-only mesh), CDN upload toggle
    - **Fal.ai - Trellis 2:** Resolution (256–2048), texture size (512–4096), decimation target
    - **Rodin:** Quality mesh option, material mode (PBR/Shaded)
    - **Google Texture Gen:** Texture map type selector (base color, normal, roughness, metallic, full PBR)
@@ -218,7 +218,7 @@ Generate seamless PBR texture maps:
 | Goal | Recommended Provider | Why |
 |---|---|---|
 | **Best overall quality** | Meshy AI (Meshy-6) | Latest proprietary model, two-step refine process, best textures |
-| **Cheapest prototyping** | Fal.ai - TripoSR | $0.07/gen, fast (<1s), no subscription |
+| **Quick shape blockout** | Fal.ai - Hunyuan3D Fast Mesh | Untextured mesh from one image, no subscription |
 | **Best free tier** | Tripo AI | 300 free credits/month (~24 generations) |
 | **Highest quality open-source** | Fal.ai - Hunyuan3D v3.1 Pro | Tencent's best text-to-3D, $0.48/gen |
 | **Best PBR materials** | Fal.ai - Trellis 2 | Microsoft model, full PBR set included |
@@ -262,10 +262,9 @@ void AMyActor::GenerateModel()
 void AMyActor::GenerateFromImage()
 {
     FGenFalImageTo3DSettings Settings;
-    Settings.FalModel = EGenFalModel::Hunyuan3D;  // or TripoSR, Rodin, Trellis2
+    Settings.FalModel = EGenFalModel::Hunyuan3D;  // Hunyuan3D v3.1 Pro; or TripoSR (now Hunyuan3D Fast Mesh, untextured), Rodin, Rodin25, Trellis2
     Settings.ImageBytes = MyImageBytes;  // TArray<uint8> of PNG/JPG data
-    Settings.NumInferenceSteps = 30;     // Hunyuan3D only
-    Settings.GuidanceScale = 5.5f;       // Hunyuan3D only
+    Settings.bTexturedMesh = true;       // Hunyuan3D: textured PBR mesh (false = white geometry-only mesh)
 
     UGenFalImageTo3D* Action = UGenFalImageTo3D::RequestImageTo3D(this, Settings);
     Action->OnComplete.AddDynamic(this, &AMyActor::OnModelComplete);

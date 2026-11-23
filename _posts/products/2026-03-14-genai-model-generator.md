@@ -19,7 +19,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
 </figure>
 </div>
 
-<p><strong>Generate 3D models and PBR textures directly inside Unreal Engine using AI.</strong> GenAI Model Generator is a production-ready plugin that connects your Unreal projects to 7 AI providers across 4 API backends — Meshy, Tripo AI, fal.ai (Hunyuan3D, TripoSR, Rodin Gen-2, Trellis 2), and Google — through a single, unified interface. Text-to-3D, image-to-3D, auto-rigging, remesh, retexturing, reference image generation, and AI texture generation, all from Blueprints or C++. Deep editor integration with a custom Slate UI for codeless generation.</p>
+<p><strong>Generate 3D models and PBR textures directly inside Unreal Engine using AI.</strong> GenAI Model Generator is a production-ready plugin that connects your Unreal projects to 7 AI providers across 4 API backends — Meshy, Tripo AI, fal.ai (Hunyuan3D v3.1 Pro, Rodin Gen-2 / Gen-2.5, Trellis 2), and Google — through a single, unified interface. Text-to-3D, image-to-3D, auto-rigging, remesh, retexturing, reference image generation, and AI texture generation, all from Blueprints or C++. Deep editor integration with a custom Slate UI for codeless generation.</p>
 
 <div class="button-row">
   <a href="/t/genai-model-generator-fab?utm_source=muddysite&utm_medium=main-site&utm_campaign=modelgen-plugin" class="cta-button primary track-click" data-event-name="btn_clk_modelgen_fab" data-event-location="top_cta" target="_blank" rel="noopener noreferrer">View on Fab.com</a>
@@ -28,7 +28,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
 
 <div style="background-color: #f9f9f9; border-left: 4px solid #4a4a4a; padding: 25px; margin: 30px 0; border-radius: 4px;">
   <h2 style="margin-top: 0;">7 Providers, One Plugin</h2>
-  <p>Access the best AI 3D generation services through a single API. Meshy AI (Meshy-6), Tripo AI (v3.1), fal.ai with Hunyuan3D (v3.1 Pro / v2.1), TripoSR, Rodin Gen-2, Trellis 2, and Google Gemini — all through one unified interface. Each provider brings unique strengths.</p>
+  <p>Access the best AI 3D generation services through a single API. Meshy AI (Meshy-6), Tripo AI (v3.1), fal.ai with Hunyuan3D (v3.1 Pro, plus an untextured Fast Mesh mode), Rodin Gen-2 / Gen-2.5, Trellis 2, and Google Gemini (Nano Banana 2.1) — all through one unified interface. Each provider brings unique strengths.</p>
   <p>This plugin will receive <strong>free updates</strong> with new providers and models as they become available. If you find it useful, please consider supporting us with a <strong>five-star rating on Fab!</strong></p>
 </div>
 
@@ -40,7 +40,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
     </li>
     <li>
         <p><strong>Image-to-3D Generation:</strong> 📸<br>
-        Convert a 2D image or concept art into a 3D model. Supported by all providers — Meshy, Hyper3D Rodin, Tripo AI, and fal.ai (with Hunyuan3D, TripoSR, Rodin, and Trellis 2 backends).</p>
+        Convert a 2D image or concept art into a 3D model. Supported by all providers — Meshy, Hyper3D Rodin, Tripo AI, and fal.ai (with Hunyuan3D, Hunyuan3D Fast Mesh, Rodin, and Trellis 2 backends).</p>
     </li>
     <li>
         <p><strong>Auto-Rigging (Experimental):</strong> 🦴<br>
@@ -99,18 +99,20 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
 <ul>
     <li><strong>Meshy AI:</strong>
         <ul>
-            <li><strong>Text-to-3D:</strong> Meshy-6 with customizable art styles (realistic, cartoon, sculpture, pbr)</li>
+            <li><strong>Text-to-3D:</strong> Meshy-6 with customizable art styles (realistic, cartoon, sculpture, pbr); Meshy-7.1 and Meshy-6-lite also supported</li>
             <li><strong>Image-to-3D:</strong> Convert reference images to 3D models</li>
             <li><strong>Retexturing:</strong> Apply AI textures to existing meshes</li>
             <li>Symmetry modes (Auto/On/Off), configurable topology</li>
             <li><strong>Auto-Rigging:</strong> Skeleton + walking/running animations for humanoid models</li>
             <li><strong>Remesh:</strong> Retopologize with target polycount and triangle/quad topology</li>
+            <li>Requires a paid Meshy plan for API access</li>
         </ul>
     </li>
     <li><strong>fal.ai - Rodin:</strong>
         <ul>
             <li><strong>Text-to-3D & Image-to-3D:</strong> Hyper3D Rodin Gen-2 (proprietary)</li>
             <li>High quality PBR output, $0.40/gen — no $120/mo subscription needed</li>
+            <li><strong>Gen-2.5:</strong> Hyper3D Rodin Gen-2.5 also available from Blueprint/C++</li>
         </ul>
     </li>
     <li><strong>Tripo AI:</strong>
@@ -122,13 +124,13 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
     <li><strong>fal.ai - Hunyuan3D:</strong>
         <ul>
             <li><strong>Text-to-3D:</strong> Tencent Hunyuan3D v3.1 Pro (best open-source text-to-3D)</li>
-            <li><strong>Image-to-3D:</strong> Tencent Hunyuan3D v2.1</li>
-            <li>Configurable inference steps, guidance scale, face count (40K-1.5M)</li>
+            <li><strong>Image-to-3D:</strong> Tencent Hunyuan3D v3.1 Pro</li>
+            <li>Textured PBR mesh or white geometry-only mesh</li>
         </ul>
     </li>
-    <li><strong>fal.ai - TripoSR:</strong>
+    <li><strong>fal.ai - Hunyuan3D Fast Mesh:</strong>
         <ul>
-            <li><strong>Image-to-3D:</strong> MIT open-source, ultra-fast (<1 second), $0.07/gen</li>
+            <li><strong>Image-to-3D:</strong> Tencent Hunyuan3D v3.1 Pro in geometry-only mode — an untextured mesh from one image, good for blocking out shapes (replaces TripoSR, which fal.ai retired)</li>
         </ul>
     </li>
     <li><strong>fal.ai - Trellis 2:</strong>
@@ -139,7 +141,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774387242/MainBa
     </li>
     <li><strong>Google (Texture Gen):</strong>
         <ul>
-            <li><strong>Texture Generation:</strong> Gemini 3.1 Flash for PBR texture creation</li>
+            <li><strong>Texture Generation:</strong> Nano Banana 2.1 (Gemini) for PBR texture creation</li>
             <li>Base color, normal, roughness, metallic, and full PBR sets</li>
             <li>Seamless/tileable texture support, reference image style transfer</li>
             <li><strong>Reference Image Generation:</strong> Clean concept art from text, optimized for Image-to-3D</li>

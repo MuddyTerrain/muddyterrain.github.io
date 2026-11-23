@@ -13,7 +13,7 @@ To generate 3D models and textures, you need an API key from at least one suppor
 
 ## Tripo AI
 
-**What it powers:** Text-to-3D and Image-to-3D using Tripo's proprietary v3.1 model. This is a separate, newer model from the open-source TripoSR available on Fal.ai.
+**What it powers:** Text-to-3D and Image-to-3D using Tripo's proprietary v3.1 model. This uses Tripo's own API and a separate key from Fal.ai.
 
 **Free tier:** <strong>300 credits/month (~24 generations)</strong>. API credits are separate from web subscription credits.
 
@@ -34,11 +34,11 @@ To generate 3D models and textures, you need an API key from at least one suppor
 
 ## Meshy AI
 
-**What it powers:** Text-to-3D, Image-to-3D, Retexture, and Auto-Rigging using Meshy's proprietary Meshy-6 model.
+**What it powers:** Text-to-3D, Image-to-3D, Retexture, and Auto-Rigging using Meshy's proprietary Meshy-6 model (default; `meshy-7.1` and `meshy-6-lite` can also be selected).
 
 **Plan required:** Pro or higher, $10 first month and $20 after that, You can also get it a <strong>free first month</strong> using referrals, use our refereal if you are one of the early users: [Link](https://www.meshy.ai/?utm_source=meshy&utm_medium=referral-program&utm_content=Y7KYC7&share_type=invite-friends). If the link no longer works, ask your friends for a refferal. 
 
-API access is not available on the free plan.
+Meshy does not allow API task creation on its free plan — a paid Meshy plan is required to use the Meshy API.
 <div class="image-wrapper">
     <figure>
         <img src="https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774389400/ea9b6513-6e00-44fd-b1c2-da093401d915.webp" alt="Advanced Make Node with Dropdown" style="width: 100%;">
@@ -61,9 +61,9 @@ API access is not available on the free plan.
 
 | Provider in Plugin | AI Model | Type |
 |---|---|---|
-| Fal.ai - Hunyuan3D | Tencent Hunyuan3D v3.1 Pro (Text-to-3D) and v2.1 (Image-to-3D) | Open-source |
-| Fal.ai - TripoSR | TripoSR (fast, basic quality, Image-to-3D only) | Open-source (MIT) |
-| Fal.ai - Rodin | Hyper3D Rodin Gen-2 (high quality, PBR materials) | Proprietary |
+| Fal.ai - Hunyuan3D | Tencent Hunyuan3D v3.1 Pro (Text-to-3D and Image-to-3D) | Open-source |
+| Fal.ai - Hunyuan3D Fast Mesh | Tencent Hunyuan3D v3.1 Pro in geometry-only mode (untextured mesh, Image-to-3D only; replaces TripoSR) | Same model as Hunyuan3D |
+| Fal.ai - Rodin | Hyper3D Rodin Gen-2 (high quality, PBR materials); Gen-2.5 also available from Blueprint/C++ | Proprietary |
 | Fal.ai - Trellis 2 | Microsoft Trellis 2 (Image-to-3D with PBR materials) | Open-source |
 
 **Free tier:** Small signup credit (typically $1–$10). No subscription needed — pure pay-per-use. After that you need to add buy some credits to use.
@@ -89,7 +89,7 @@ API access is not available on the free plan.
 
 ## Google (Texture Generation)
 
-**What it powers:** PBR texture map generation (base color, normal, roughness, metallic, full PBR sets) and reference image generation using Google Gemini 3.1 Flash.
+**What it powers:** PBR texture map generation (base color, normal, roughness, metallic, full PBR sets) and reference image generation using Google Nano Banana 2.1 (`gemini-nano-banana-2.1`).
 
 **Free tier:** Rate-limited free access to text models, but image generation may require paid usage.
 

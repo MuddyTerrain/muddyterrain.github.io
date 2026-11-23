@@ -3,8 +3,8 @@ layout: documentation
 title: Image Generation & Editing
 permalink: /docs/genai-unreal/image-generation/
 nav_order: 13
-description: Generate and edit images using DALL-E, Google Imagen, and Responses API for procedural content and dynamic visual assets.
-tags: [unreal-engine, genai, image-generation, image-editing, dall-e, google-imagen, openai, responses-api]
+description: Generate and edit images using OpenAI GPT Image, Google Gemini (Nano Banana), and the Responses API for procedural content and dynamic visual assets.
+tags: [unreal-engine, genai, image-generation, image-editing, gpt-image, nano-banana, google-gemini, openai, responses-api]
 ---
 
 Integrate powerful AI image generation and editing directly into your Unreal Engine projects. This feature allows you to create and modify high-quality visual assets from simple text prompts, opening up incredible possibilities for procedural content, rapid prototyping, and dynamic in-game experiences.
@@ -23,7 +23,8 @@ Image Edit:
 
 Image generation allows you to create entirely new images from a text prompt.
 
--   **Supported Providers:** OpenAI (`DALL-E 2`, `DALL-E 3`, `gpt-image-1`), Google (`Gemini`, `Imagen`).
+-   **Supported Providers:** OpenAI (`gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`), Google Gemini (`gemini-nano-banana-2.1`, `gemini-3-pro-image`, `gemini-3.1-flash-image`, and more).
+-   **Note:** OpenAI has retired DALL-E 2 and DALL-E 3. Blueprints that still request `dall-e-2` or `dall-e-3` keep working: the plugin sends those requests to `gpt-image-2.5-flare` and logs a warning.
 -   **Use Cases:** Generating concept art, dynamic in-game textures, player avatars, or placeholder assets.
 -   **Find it in the Example Project:** The new example project features a full UMG widget to test image generation.
 

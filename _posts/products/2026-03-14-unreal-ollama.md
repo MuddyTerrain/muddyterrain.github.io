@@ -73,7 +73,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1774520082/MainBa
     </li>
     <li>
         <p><strong>Broad Platform Support:</strong><br>
-        HTTP providers: Windows, macOS, Linux, Android, iOS, PS4, Xbox One, Switch, HoloLens. Embedded inference: Windows, macOS, Linux, Android, iOS. Engine support: UE 5.1 through 5.7.</p>
+        HTTP providers: Windows, macOS, Linux, Android, iOS, PS4, Xbox One, Switch, HoloLens. Embedded inference: Windows, macOS, Linux, Android, iOS. Engine support: UE 5.1 through 5.8.</p>
     </li>
 </ul>
 

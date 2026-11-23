@@ -21,9 +21,9 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1772931701/MainBa
 
 
 
-<p><strong>Tired of tracking a new AI model launch every day? Say no more.</strong> GenAI for Unreal is the definitive, production-ready plugin that handles the integration layer for you. Focus on your gameplay, while we provide a stable, unified, and powerful interface to the world's leading AI models. The plugin supports all current cutting edge LLM APIs like OpenAI's ChatGPT including the latest GPT-5.4, GPT-5.3 Codex, GPT-5.2, Anthropic's Claude Opus/Sonnet 4.6, Google's Gemini 3.1 / Nano Banana 2, XAI's Grok 4.1/4/3, DeepSeek's R1, Inworld AI TTS, and more. Plus, with OpenAI Compatible Mode, seamlessly switch to Alibaba Qwen, Mistral, Groq, OpenRouter, Meta Llama, BigModel GLM-4, or even run local models via Ollama for ultimate flexibility and cost-efficiency.</p>
+<p><strong>Tired of tracking a new AI model launch every day? Say no more.</strong> GenAI for Unreal is the definitive, production-ready plugin that handles the integration layer for you. Focus on your gameplay, while we provide a stable, unified, and powerful interface to the world's leading AI models. The plugin supports all current cutting edge LLM APIs like OpenAI's ChatGPT including the latest GPT-6.1, GPT-6 and GPT-5.6, Anthropic's Claude Fable 5.1 and Opus/Sonnet/Haiku 5.5, Google's Gemini 4 / Gemini 3.8 / Nano Banana 2.1, xAI's Grok 4.7, DeepSeek V4, ElevenLabs v4, Inworld TTS 2, and more. Plus, with OpenAI Compatible Mode, seamlessly switch to Alibaba Qwen, Mistral, Groq, OpenRouter, Meta Llama, BigModel GLM-4, or even run local models via Ollama for ultimate flexibility and cost-efficiency.</p>
 
-<p>Now with <strong>GPT-5.4</strong>, <strong>Claude 4.6</strong>, <strong>Gemini 3.1</strong>, <strong>Inworld AI TTS</strong>, <strong>Function Calling</strong>, and OpenAI <strong>Responses API</strong>!! 🎉</p>
+<p>Now with <strong>GPT-6.1</strong>, <strong>Claude 5.5</strong>, <strong>Gemini 4</strong>, <strong>Grok 4.7</strong>, <strong>Nano Banana 2.1</strong>, and <strong>Unreal Engine 5.8</strong> support!! 🎉</p>
 
 <div class="button-row">
   <a href="/t/genai-fab?utm_source=muddysite&utm_medium=main-site&utm_campaign=genai-plugin" class="cta-button primary track-click" data-event-name="btn_clk_gen_ai_fab"  data-event-location="top_cta" target="_blank" rel="noopener noreferrer">View on Fab.com</a>
@@ -31,13 +31,13 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1772931701/MainBa
 </div>
 
 <div style="padding: 15px 20px; background-color: #f0f8ff; border-left: 4px solid #007acc; margin: 25px 0; border-radius: 6px;">
-  <h2 style="margin-top: 0; font-size: 1.2em;">What's New in v2.0.1!</h2>
-  <p style="margin-bottom: 15px; font-size: 1em;">This release is packed with major new features, integrations, and critical fixes:</p>
+  <h2 style="margin-top: 0; font-size: 1.2em;">What's New in v2.2.0!</h2>
+  <p style="margin-bottom: 15px; font-size: 1em;">A big model refresh, Unreal Engine 5.8 support, and important stability fixes:</p>
   <ul style="margin: 0; padding-left: 20px;">
-        <li>🌐 <strong>Inworld AI Integration:</strong> Full support for Inworld Text-to-Speech, including standard and real-time streaming endpoints.</li>
-        <li>🔗 <strong>OpenAI Responses API (Beta):</strong> Integrated the new GenOAIResponses class to support OpenAI's structured Responses API.</li>
-        <li>🛠️ <strong>Function Calling (Tool Use):</strong> Added tool/function calling support for Anthropic Claude and OpenAI Chat models.</li>
-        <li>🧠 <strong>New Models:</strong> Anthropic Claude 4.6 Opus & Sonnet, OpenAI GPT-5.4/5.3 Codex/Image-1.5, Google Gemini 3.1 Pro/Flash Lite/Flash Image Preview, ElevenLabs Scribe V2 & V2 Realtime, and Inworld TTS 1.5 Max/Mini/1.</li>
+        <li>🎮 <strong>Unreal Engine 5.8 Support:</strong> Every engine version from UE 5.1 to 5.8 is supported.</li>
+        <li>🧠 <strong>New Models:</strong> OpenAI GPT-6.1 / GPT-6 / GPT-5.6, GPT Image 2.5, gpt-realtime-2.1; Anthropic Claude Fable 5.1 and Opus / Sonnet / Haiku 5.5; Google Gemini 4 Argon, Gemini 3.8 Flash &amp; Live, Nano Banana 2.1; xAI Grok 4.7 / 4.6 / 4.5; DeepSeek V4; ElevenLabs v4; Inworld TTS 2.</li>
+        <li>🎚️ <strong>Reasoning Controls:</strong> New Claude <em>Effort</em> setting (Low to Max) and OpenAI XHigh / Max reasoning effort.</li>
+        <li>🐛 <strong>Fixes:</strong> Claude 4.7+/5 and GPT-5.5+/6 requests work again, long requests no longer time out after 30 seconds on UE 5.4+, API keys are masked in logs, and Blueprints that still use the retired DALL-E models keep working via GPT Image.</li>
   </ul>
 </div>
 
@@ -53,7 +53,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1772931701/MainBa
     </li>
     <li>
         <p><strong>Reasoning Models:</strong> 🧠<br>
-        Leverage the unique "think before you speak" capabilities of models like DeepSeek's R1 and XAI's Grok to generate core narrative components and complex logical outputs.</p>
+        Leverage the unique "think before you speak" capabilities of models like DeepSeek V4 and xAI's Grok to generate core narrative components and complex logical outputs.</p>
     </li>
     <li>
         <p><strong>Multi-Modal Vision/Text Input:</strong> 📸<br>
@@ -69,7 +69,7 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1772931701/MainBa
     </li>
     <li>
         <p><strong>High-Quality Image Generation:</strong> 🖼️<br>
-        Integrate state-of-the-art image generation directly in your workflow with support for OpenAI's DALL-E 2, DALL-E 3, and GPT-Image-1 models.</p>
+        Integrate state-of-the-art image generation directly in your workflow with support for OpenAI's GPT Image 2.5 / GPT Image 2 and Google's Nano Banana models.</p>
     </li>
     <li>
         <p><strong>Text To Speech (TTS):</strong> 🔊<br>
@@ -125,65 +125,60 @@ image: https://res.cloudinary.com/dqq9t4hyy/image/upload/q_60/v1772931701/MainBa
 <ul>
     <li><strong>OpenAI:</strong>
         <ul>
-            <li><strong>Chat:</strong> <code>gpt-5.2</code>, <code>gpt-5.1</code>, <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, <code>gpt-4.1</code>, <code>gpt-4o</code>, <code>gpt-4.1-mini</code>, <code>gpt-4.1-nano</code>, <code>gpt-4o-mini</code>.</li>
-            <li><strong>Responses API:</strong> <code>gpt-5.4</code>, <code>gpt-5.4-pro</code>, <code>gpt-5.2</code>, <code>gpt-5.2-pro</code>, <code>gpt-5.3-codex</code>, <code>gpt-5.2-codex</code>, <code>gpt-5.1-codex-max</code>, <code>gpt-5-codex-mini</code>.</li>
-            <li><strong>Reasoning Models:</strong> <code>o4-mini</code>, <code>o3</code>, <code>o3-pro</code>, <code>o3-mini</code>, <code>o1</code>, <code>o1-pro</code>.</li>
-            <li><strong>Image Generation:</strong> <code>gpt-image-1.5</code>, <code>gpt-image-1</code>, <code>gpt-image-1-mini</code>, <code>dall-e-3</code>, <code>dall-e-2</code>.</li>
-            <li><strong>Audio TTS:</strong> <code>gpt-4o-mini-tts</code>, <code>tts-1</code>, <code>tts-1-hd</code>.</li>
-            <li><strong>Audio Transcription:</strong> <code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code>, <code>whisper-1</code>.</li>
+            <li><strong>Chat:</strong> <code>gpt-6.1-sol</code>, <code>gpt-6-astra</code>, <code>gpt-6-luna</code>, <code>gpt-5.6-sol</code>, <code>gpt-5.6-terra</code>, <code>gpt-5.6-luna</code>, <code>gpt-5.2</code>.</li>
+            <li><strong>Responses API:</strong> <code>gpt-6.1-sol</code>, <code>gpt-6-astra</code>, <code>gpt-6-luna</code>, <code>gpt-5.6-sol</code>, <code>gpt-5.6-terra</code>, <code>gpt-5.6-luna</code>, <code>gpt-5.5</code>, <code>gpt-5.4</code>, <code>gpt-5.4-pro</code>, <code>gpt-5.2</code>, <code>gpt-5.2-pro</code>, <code>gpt-5-codex-mini</code>.</li>
+            <li><strong>Image Generation:</strong> <code>gpt-image-2.5-sunburst</code>, <code>gpt-image-2.5-flare</code>, <code>gpt-image-2</code>.</li>
+            <li><strong>Audio Transcription:</strong> <code>gpt-transcribe</code>.</li>
             <li><strong>Structured Output (JSON Mode)</strong>  ✔</li>
             <li><strong>Function Calling (Tool Use)</strong>   ✔</li>
             <li><strong>Text and Audio Streaming</strong>   ✔</li>
             <li><strong>Multimodal Chat</strong>   ✔</li>
-            <li><strong>Realtime API:</strong> <code>gpt-realtime</code>, <code>gpt-realtime-mini</code>.</li>
+            <li><strong>Realtime API:</strong> <code>gpt-realtime-2.1</code>, <code>gpt-realtime-2.1-mini</code>, <code>gpt-realtime-2</code>.</li>
         </ul>
     </li>
     <li><strong>Anthropic:</strong>
         <ul>
-            <li><strong>Chat:</strong> <code>claude-opus-4-6</code>, <code>claude-sonnet-4-6</code>, <code>claude-opus-4.5</code>, <code>claude-sonnet-4.5</code>, <code>claude-haiku-4.5</code>, <code>claude-opus-4.1</code>, <code>claude-opus-4</code>, <code>claude-sonnet-4</code>, <code>claude-3-7-sonnet</code>, <code>claude-3-5-sonnet</code>, <code>claude-3-5-haiku</code>, <code>claude-3-haiku</code>, <code>claude-3-opus</code>.</li>
+            <li><strong>Chat:</strong> <code>claude-fable-5-1</code>, <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>, <code>claude-haiku-5-5</code>, <code>claude-fable-5</code>, <code>claude-opus-5</code>, <code>claude-sonnet-5</code>, <code>claude-opus-4-8</code>, <code>claude-opus-4-7</code>, <code>claude-opus-4-6</code>, <code>claude-sonnet-4-6</code>, <code>claude-opus-4-5</code>, <code>claude-sonnet-4-5</code>, <code>claude-haiku-4-5</code>.</li>
             <li><strong>Multimodal Chat</strong>   ✔</li>
             <li><strong>Function Calling (Tool Use)</strong>   ✔</li>
-            <li><strong>Extended Thinking</strong>   ✔ (Claude 4.5+)</li>
+            <li><strong>Extended / Adaptive Thinking &amp; Effort</strong>   ✔ (Claude 4.5+)</li>
         </ul>
     </li>
     <li><strong>XAI:</strong>
         <ul>
-            <li><strong>Chat:</strong> <code>grok-4-fast-non-reasoning</code>, <code>grok-4-fast-reasoning</code>, <code>grok-4-1-fast-reasoning</code>, <code>grok-4-1-fast-non-reasoning</code>, <code>grok-4.1</code>, <code>grok-4</code>, <code>grok-4-eu</code>, <code>grok-code-fast-1</code>, <code>grok-3</code>, <code>grok-3-mini</code>, <code>grok-3-fast</code>, <code>grok-3-mini-fast</code>, <code>grok-2-vision-1212</code>, <code>grok-2-1212</code>.</li>
-            <li><strong>Reasoning Models:</strong> <code>grok-4-fast-reasoning</code>, <code>grok-4-1-fast-reasoning</code>, <code>grok-4.1</code>, <code>grok-4</code>, <code>grok-3-mini</code>, <code>grok-3-mini-fast</code>.</li>
+            <li><strong>Chat:</strong> <code>grok-4.7</code>, <code>grok-4.6</code>, <code>grok-4.5</code>, <code>grok-4.3</code>, <code>grok-4.20-0309-reasoning</code>, <code>grok-4.20-0309-non-reasoning</code>, <code>grok-4-1-fast-reasoning</code>, <code>grok-4-1-fast-non-reasoning</code>, <code>grok-4-fast-reasoning</code>, <code>grok-4-fast-non-reasoning</code>, <code>grok-4-0709</code>, <code>grok-code-fast-1</code>, <code>grok-3</code>, <code>grok-3-mini</code>.</li>
             <li><strong>Text Streaming</strong>  ✔</li>
             <li><strong>Multimodal Chat</strong>   ✔</li>
         </ul>
     </li>
     <li><strong>Google Gemini:</strong>
         <ul>
-            <li><strong>Chat:</strong> <code>Gemini 3.1 Pro Preview</code>, <code>Gemini 3.1 Flash Lite Preview</code>, <code>Gemini 3 Pro Preview</code>, <code>Gemini 3 Flash Preview</code>, <code>Gemini 2.5 Flash</code>, <code>Gemini 2.5 Flash Lite</code>, <code>Gemini 2.5 Pro</code>.</li>
-            <li><strong>Reasoning Models:</strong> <code>Gemini 2.5 Flash</code>, <code>Gemini 2.5 Pro</code>.</li>
-            <li><strong>Audio TTS:</strong> <code>gemini-2.5-flash-preview-tts</code>, <code>gemini-2.5-pro-preview-tts</code>.</li>
-            <li><strong>Audio Transcription:</strong> <code>Gemini 3.1 Pro Preview</code>, <code>Gemini 3.1 Flash Lite Preview</code>, <code>Gemini 3 Pro Preview</code>, <code>Gemini 3 Flash Preview</code>, <code>Gemini 2.5 Flash</code>, <code>Gemini 2.5 Pro</code>.</li>
+            <li><strong>Chat:</strong> <code>gemini-4-argon</code>, <code>gemini-3.8-flash</code>, <code>gemini-3.6-flash</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-3.1-flash-lite</code>, <code>gemini-3.1-pro-preview</code>, <code>gemini-3-flash-preview</code>, <code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code>, <code>gemini-2.5-flash-lite</code>.</li>
+            <li><strong>Audio TTS:</strong> <code>gemini-3.8-flash-tts</code>, <code>gemini-3.8-flash-lite-tts</code>, <code>gemini-2.5-flash-preview-tts</code>, <code>gemini-2.5-pro-preview-tts</code>.</li>
+            <li><strong>Audio Transcription:</strong> all Gemini chat models above.</li>
             <li><strong>Text Streaming</strong>  ✔</li>
             <li><strong>Multimodal Chat</strong>   ✔</li>
-            <li><strong>Realtime:</strong> <code>gemini-2.5-flash-native-audio-preview-09-2025</code>, <code>gemini-2.5-flash-native-audio-preview-12-2025</code>, <code>gemini-live-2.5-flash-preview</code>, <code>gemini-2.0-flash-live-001</code>.</li>
-            <li><strong>Image Generation:</strong> <code>gemini-3.1-flash-image-preview (Nano Banana 2)</code>, <code>gemini-3-pro-image-preview (Nano Banana Pro)</code>, <code>gemini-2.5-flash-image (Nano Banana)</code>, <code>imagen-4.0-generate-001</code>, <code>imagen-4.0-ultra-generate-001</code>, <code>imagen-4.0-fast-generate-001</code>.</li>
+            <li><strong>Realtime:</strong> <code>gemini-3.8-live</code>, <code>gemini-2.5-flash-native-audio-preview-12-2025</code>, <code>gemini-2.5-flash-native-audio-preview-09-2025</code>, <code>gemini-live-2.5-flash-preview</code>.</li>
+            <li><strong>Image Generation &amp; Editing:</strong> <code>gemini-nano-banana-2.1 (Nano Banana 2.1)</code>, <code>gemini-3-pro-image (Nano Banana Pro)</code>, <code>gemini-3.1-flash-image (Nano Banana 2)</code>, <code>gemini-3.1-flash-lite-image</code>, <code>gemini-2.5-flash-image (Nano Banana)</code>.</li>
         </ul>
     </li>
     <li><strong>DeepSeek:</strong>
         <ul>
-            <li><strong>Chat:</strong> <code>DeepSeek-V3.1</code>, <code>deepseek-chat</code>.</li>
-            <li><strong>Reasoning:</strong> <code>deepseek-reasoner</code>.</li>
+            <li><strong>Chat:</strong> <code>deepseek-v4-pro</code>, <code>deepseek-flash</code>.</li>
             <li><strong>Text Streaming</strong>  ✔</li>
         </ul>
     </li>
     <li><strong>ElevenLabs:</strong>
         <ul>
-            <li><strong>Text-to-Speech:</strong> <code>eleven_v3</code>, <code>eleven_turbo_v2_5</code>, <code>eleven_flash_v2_5</code>, <code>eleven_flash_v2</code>, <code>eleven_multilingual_v3 (Alpha)</code>, <code>eleven_multilingual_v2</code>.</li>
-            <li><strong>Transcription:</strong> <code>scribe_v2</code>, <code>scribe_v2_realtime</code>, <code>scribe_v1</code>.</li>
+            <li><strong>Text-to-Speech:</strong> <code>eleven_v4</code>, <code>eleven_v4_turbo</code>, <code>eleven_v3</code>, <code>eleven_multilingual_v2</code>, <code>eleven_flash_v2_5</code>, <code>eleven_flash_v2</code>.</li>
+            <li><strong>Transcription:</strong> <code>scribe_v2</code>, <code>scribe_v2_realtime</code>.</li>
             <li><strong>Sound Effects:</strong> <code>eleven_text_to_sound_v2</code>.</li>
             <li><strong>Audio Streaming</strong>  ✔</li>
         </ul>
     </li>
     <li><strong>Inworld AI:</strong>
         <ul>
-            <li><strong>Text-to-Speech:</strong> <code>inworld-tts-1.5-max</code>, <code>inworld-tts-1.5-mini</code>, <code>inworld-tts-1</code>.</li>
+            <li><strong>Text-to-Speech:</strong> <code>inworld-tts-2</code>, <code>inworld-tts-2-flash</code>.</li>
             <li><strong>Audio Streaming</strong>  ✔</li>
         </ul>
     </li>

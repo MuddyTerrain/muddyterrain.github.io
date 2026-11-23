@@ -58,7 +58,7 @@ New to GenAI Model Generator? Here's the recommended path:
 
 * **One Plugin, Seven Providers**
 
-  Access Meshy AI, Tripo AI, Tencent Hunyuan3D, Microsoft Trellis 2, Hyper3D Rodin, TripoSR, and Google Gemini through a single, unified interface. Switch between providers with one dropdown — no boilerplate, no vendor lock-in.
+  Access Meshy AI, Tripo AI, Tencent Hunyuan3D, Microsoft Trellis 2, Hyper3D Rodin (Gen-2 and Gen-2.5), and Google Gemini through a single, unified interface. Switch between providers with one dropdown — no boilerplate, no vendor lock-in.
 
 * **Deep Editor Integration**
 
@@ -74,7 +74,7 @@ New to GenAI Model Generator? Here's the recommended path:
 
 * **Secure & Production-Ready**
 
-  API keys are XOR-encrypted and stored in a binary file — never in plain text configs. Every provider endpoint can be overridden for corporate proxies. Supports UE 5.1 through 5.7 on Windows, macOS, and Linux.
+  API keys are XOR-encrypted and stored in a binary file — never in plain text configs. Every provider endpoint can be overridden for corporate proxies. Supports UE 5.1 through 5.8 on Windows, macOS, and Linux.
 
 ---
 
@@ -82,15 +82,15 @@ New to GenAI Model Generator? Here's the recommended path:
 
 | Provider (in Plugin) | Underlying AI Model | Modes | Approx. Cost | API Key |
 |---|---|---|---|---|
-| **Meshy AI** | Meshy-6 (proprietary) | Text-to-3D, Image-to-3D, Retexture, Auto-Rig, Remesh | ~$0.30–$0.60/gen | Meshy API key (Pro plan required) |
+| **Meshy AI** | Meshy-6 (proprietary; Meshy-7.1 and Meshy-6-lite also accepted) | Text-to-3D, Image-to-3D, Retexture, Auto-Rig, Remesh | ~$0.30–$0.60/gen | Meshy API key (paid Meshy plan required) |
 | **Tripo AI** | Tripo v3.1 (proprietary) | Text-to-3D, Image-to-3D, Retexture, Auto-Rig, Smart LowPoly | ~$0.07–$0.17/gen | Tripo API key |
-| **Fal.ai - Hunyuan3D** | Tencent Hunyuan3D v3.1 Pro / v2.1 (open-source) | Text-to-3D, Image-to-3D | ~$0.16–$0.48/gen | Fal.ai API key |
-| **Fal.ai - TripoSR** | TripoSR (MIT, open-source) | Image-to-3D | ~$0.07/gen | Same Fal.ai key |
+| **Fal.ai - Hunyuan3D** | Tencent Hunyuan3D v3.1 Pro | Text-to-3D, Image-to-3D | ~$0.48/gen | Fal.ai API key |
+| **Fal.ai - Hunyuan3D Fast Mesh** | Tencent Hunyuan3D v3.1 Pro, geometry-only (replaces TripoSR) | Image-to-3D (untextured mesh) | — | Same Fal.ai key |
 | **Fal.ai - Rodin** | Hyper3D Rodin Gen-2 (proprietary) | Text-to-3D, Image-to-3D | ~$0.40/gen | Same Fal.ai key |
 | **Fal.ai - Trellis 2** | Microsoft Trellis 2 (open-source) | Image-to-3D | ~$0.25–$0.35/gen | Same Fal.ai key |
-| **Google (Texture Gen)** | Gemini 3.1 Flash | Texture Generation, Reference Image | ~$0.04/image | Google API key |
+| **Google (Texture Gen)** | Nano Banana 2.1 (`gemini-nano-banana-2.1`) | Texture Generation, Reference Image | ~$0.04/image | Google API key |
 
-All four Fal.ai providers share a single API key. The plugin shows contextual help text with pricing, mode descriptions, and workflow tips for each provider.
+All four Fal.ai providers share a single API key. The plugin shows contextual help text with pricing, mode descriptions, and workflow tips for each provider. Hyper3D Rodin Gen-2.5 is also available from Blueprint/C++ (`EGenFalModel::Rodin25`); the editor's **Fal.ai - Rodin** option uses Gen-2.
 
 ---
 

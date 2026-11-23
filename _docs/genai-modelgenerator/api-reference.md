@@ -83,6 +83,7 @@ Every generation class extends `UCancellableAsyncAction` and exposes two usage p
 **Meshy-specific features:**
 - `UGenMeshyTextTo3D` automatically chains Preview → Refine when `bAutoRefine = true` (default). Progress is scaled: 0–50% = preview, 50–100% = refine.
 - `UGenMeshyRigging` accepts either an `InputTaskId` (from a previous Meshy generation) or raw `ModelBytes` / `ModelUrl` for external models.
+- The Meshy model is set by the `Model` string on the settings struct (default `"meshy-6"`); `"meshy-7.1"` (Meshy's newest) and `"meshy-6-lite"` are also accepted. A paid Meshy plan is required for API access.
 
 ### Tripo AI
 
@@ -94,7 +95,7 @@ Every generation class extends `UCancellableAsyncAction` and exposes two usage p
 | **`UGenTripoAutoRig`** | Auto-rig with creature types | `FGenTripoAutoRigSettings` |
 | **`UGenTripoLowPoly`** | Smart LowPoly conversion | `FGenTripoLowPolySettings` |
 
-Uses Tripo's proprietary v3.1 model. Separate API key from Fal.ai's TripoSR.
+Uses Tripo's proprietary v3.1 model. Separate API key from Fal.ai.
 
 **Tripo-specific features:**
 - `UGenTripoAutoRig` runs a 3-step chained pipeline (pre-rig check -> rig -> retarget) with scaled progress reporting. Supports 7 creature rig types and 11 animation presets.
@@ -107,17 +108,20 @@ Uses Tripo's proprietary v3.1 model. Separate API key from Fal.ai's TripoSR.
 |---|---|---|
 | **`UGenFalImageTo3D`** | Text-to-3D, Image-to-3D (routes to selected model) | `FGenFalImageTo3DSettings` |
 
-A single class handles all four Fal.ai models. Set `FalModel` in the settings to choose:
+A single class handles all Fal.ai models. Set `FalModel` in the settings to choose:
 
 | `EGenFalModel` Value | AI Model | Supported Modes |
 |---|---|---|
-| `Hunyuan3D` | Tencent Hunyuan3D v2.1 | Image-to-3D |
-| `Hunyuan3D_V3` | Tencent Hunyuan3D v3.1 Pro | Text-to-3D |
-| `TripoSR` | TripoSR (MIT, open-source) | Image-to-3D only |
+| `Hunyuan3D` | Tencent Hunyuan3D v3.1 Pro (`fal-ai/hunyuan-3d/v3.1/pro/image-to-3d`) | Image-to-3D |
+| `Hunyuan3D_V3` | Tencent Hunyuan3D v3.1 Pro (`fal-ai/hunyuan-3d/v3.1/pro/text-to-3d`) | Text-to-3D (Image-to-3D when an image is supplied) |
+| `TripoSR` | Hunyuan3D Fast Mesh: Tencent Hunyuan3D v3.1 Pro (`fal-ai/hunyuan-3d/v3.1/pro/image-to-3d`, `generate_type: "Geometry"`) — untextured GLB mesh | Image-to-3D only |
 | `Rodin` | Hyper3D Rodin Gen-2 | Text-to-3D, Image-to-3D |
+| `Rodin25` | Hyper3D Rodin Gen-2.5 (`fal-ai/hyper3d/rodin/v2.5`) | Text-to-3D, Image-to-3D |
 | `Trellis2` | Microsoft Trellis 2 | Image-to-3D only |
 
-**Model-specific parameters:** Only Hunyuan3D models use `NumInferenceSteps`, `GuidanceScale`, `GenerateType`, `bEnablePBR`, and `FaceCount`. These parameters are ignored for TripoSR, Rodin, and Trellis 2.
+> **Note:** fal.ai retired the Hunyuan3D v2.1 image-to-3D endpoint and removed TripoSR. `Hunyuan3D` now runs on v3.1 Pro, and the `TripoSR` value is kept for Blueprint compatibility but now runs Hunyuan3D v3.1 Pro in geometry-only mode (an untextured mesh from one image, good for blocking out shapes).
+
+**Model-specific parameters:** For Hunyuan3D, `bTexturedMesh` picks a textured PBR mesh (`true`) or a white geometry-only mesh (`false`). The old v2.1-only fields `NumInferenceSteps`, `GuidanceScale`, and `OctreeResolution` still exist for Blueprint compatibility but are ignored.
 
 ### Hyper3D Rodin (Direct API)
 
@@ -133,7 +137,7 @@ Direct integration with Rodin's own API. Requires a separate Rodin API key and a
 |---|---|---|
 | **`UGenGoogleTextureGeneration`** | Texture Generation, Reference Image | `FGenGoogleTextureSettings` |
 
-Uses Google Gemini 3.1 Flash for AI image generation. Set `TextureMapType` to control output:
+Uses Google Nano Banana 2.1 (`gemini-nano-banana-2.1`, the default `Model`) for AI image generation. Set `TextureMapType` to control output:
 - `BaseColor`, `Normal`, `Roughness`, `Metallic` — individual PBR maps
 - `FullPBR` — generates a base color optimized for PBR workflows
 - `ReferenceImage` — generates concept art for feeding into Image-to-3D
@@ -208,11 +212,10 @@ Uses Google Gemini 3.1 Flash for AI image generation. Set `TextureMapType` to co
 | `ImageUrl` | `FString` | — | URL to input image |
 | `ImageBytes` | `TArray<uint8>` | — | Raw image bytes (alternative) |
 | `Prompt` | `FString` | — | Text prompt |
-| `NumInferenceSteps` | `int32` | `30` | Denoising steps (Hunyuan only, 1–100) |
-| `GuidanceScale` | `float` | `5.5` | Prompt adherence (Hunyuan only, 1–20) |
-| `GenerateType` | `FString` | `"Normal"` | "Normal" (textured) or "Geometry" (Hunyuan only) |
-| `bEnablePBR` | `bool` | `false` | PBR materials (Hunyuan only) |
-| `FaceCount` | `int32` | `500000` | Target faces (Hunyuan only, 40K–1.5M) |
+| `bTexturedMesh` | `bool` | `false` | Hunyuan3D: textured PBR mesh (`true`) or white geometry-only mesh (`false`) |
+| `NumInferenceSteps` | `int32` | `50` | Ignored (v2.1-only; kept for Blueprint compatibility) |
+| `GuidanceScale` | `float` | `7.5` | Ignored (v2.1-only; kept for Blueprint compatibility) |
+| `OctreeResolution` | `int32` | `256` | Ignored (v2.1-only; kept for Blueprint compatibility) |
 | `OutputFormat` | `EGenModel3DFormat` | `GLB` | Output format |
 
 ### FGenTripoTextTo3DSettings / FGenTripoImageTo3DSettings
@@ -272,8 +275,8 @@ Uses Google Gemini 3.1 Flash for AI image generation. Set `TextureMapType` to co
 |---|---|---|
 | `EGenModel3DFormat` | `GLB`, `FBX`, `OBJ`, `USDZ`, `STL` | All 3D providers |
 | `EGenModelTopology` | `Triangle`, `Quad` | Meshy |
-| `EGenFalModel` | `Hunyuan3D`, `Hunyuan3D_V3`, `TripoSR`, `Rodin`, `Trellis2` | Fal.ai |
-| `EGenMeshyAIModel` | `Meshy6`, `Meshy5`, `Meshy4` | Meshy |
+| `EGenFalModel` | `Hunyuan3D`, `Hunyuan3D_V3`, `TripoSR` (Hunyuan3D Fast Mesh), `Rodin`, `Trellis2`, `Rodin25` | Fal.ai |
+| `EGenMeshyAIModel` | `Meshy6`, `Meshy71`, `Meshy6Lite` (`Meshy5`, `Meshy4` are no longer listed by Meshy) | Meshy |
 | `EGenMeshySymmetry` | `Auto`, `On`, `Off` | Meshy |
 | `EGenTripoModelVersion` | `V3_1`, `V2_5`, `V2_0` | Tripo AI |
 | `EGenTripoRigType` | `Biped`, `Quadruped`, `Hexapod`, `Octopod`, `Avian`, `Serpentine`, `Aquatic` | Tripo AI Auto-Rig |
@@ -294,7 +297,7 @@ Access via **Project Settings > Plugins > GenAI Model Generator** or `GetDefault
 |---|---|---|---|
 | **Meshy API Key** | `FString` | — | API key for Meshy AI |
 | **Tripo AI API Key** | `FString` | — | API key for Tripo AI |
-| **Fal.ai API Key** | `FString` | — | Shared key for Hunyuan3D, TripoSR, Rodin, Trellis 2 |
+| **Fal.ai API Key** | `FString` | — | Shared key for Hunyuan3D, Rodin, Trellis 2 |
 | **Google API Key** | `FString` | — | API key for Google Gemini |
 | **Per-Organization Endpoints** | `TMap<EGenModelOrgs, FString>` | — | Override base API URLs (for proxies) |
 | **Poll Interval** | `float` | `6.0` | Task status check interval (1–30 seconds) |

@@ -45,7 +45,7 @@ faq:
   - q: "Is it in Kannada?"
     a: "Street signs are in Kannada and English, and people on the street talk the way Bengaluru talks: Kanglish."
   - q: "When does it come out, and can I download it?"
-    a: "Not yet. The game is in development for PC (Windows), with Early Access planned for January 2027 on the Epic Games Store. You can wishlist it there now."
+    a: "Not yet. The game is in development for PC (Windows), with Early Access planned for 14 February 2027 on the Epic Games Store. You can wishlist it there now."
   - q: "Is it on Android or mobile?"
     a: "No. It is a PC game built with Unreal Engine 5."
 ---
@@ -233,6 +233,7 @@ faq:
         <details{% if forloop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
         {% endfor %}
       </div>
+      <p style="margin-top:18px">Official game site: <a href="https://nkbgame.com/" style="color:var(--y);text-decoration:underline">nkbgame.com</a></p>
     </section>
 
     <section class="nkb-end">
@@ -297,8 +298,8 @@ faq:
       "operatingSystem": "Windows",
       "applicationCategory": "Game",
       "playMode": "https://schema.org/SinglePlayer",
-      "gameLocation": {"@type": "Place", "name": "Bengaluru, Karnataka, India"},{% if epic_url and epic_url != "" %}
-      "sameAs": [{{ epic_url | jsonify }}],{% endif %}
+      "gameLocation": {"@type": "Place", "name": "Bengaluru, Karnataka, India"},
+      "sameAs": ["https://nkbgame.com/"{% if epic_url and epic_url != "" %}, {{ epic_url | jsonify }}{% endif %}],
       "author": {"@type": "Organization", "name": "Muddy Terrain Games", "url": {{ site.url | jsonify }}},
       "publisher": {"@type": "Organization", "name": "Muddy Terrain Games", "url": {{ site.url | jsonify }}}
     },
